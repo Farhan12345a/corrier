@@ -1,0 +1,130 @@
+Behavioral Interview Questions:
+Overviews:
+https://crn.lhh.com/#/roadmaps/initiative/7196?category=-1&type=1&returnType=explore
+STAR: (Ellaborate on each with specific examples. Storytelling in a structured way)
+● Situation
+● Task: explain task and why it was important
+● Action
+● Result: Quantify Them
+================================================================================
+Background on :
+================================================================================
+Mappers:
+● Long-term goals/where would you want to be in the future -> Leadership/ownership, understanding projects/customers. Mentor and be a bridge btw tech and business. Align it with the company
+● Work with someone with a difficult approach -> Change TIcket team working slow/cautious, while I lean towards automation/quick turnaround. Show that you understood and adjusted
+● Challenging project -> Scalability of HCVAAS. Describe the issues faced (quota limits, authentication failures, 429 spikes) -> Go over the steps taken to remediate the issue (debugging, improved caching, documentation)
+● Conflict with teammate -> Lease quota issue
+● Failure? -> Terraform AWS upgrade, not checking and looking at the TF Plan thoroughly
+● Strengths?
+○ Ownership
+○ Automation
+○ Communication (Bridging gap between teams)
+● Weaknesses?
+○ Delegation (Hard time handing off tasks to junior engineers)
+○ Balancing depth with speed (That has helped me move faster while still maintaining quality)
+● Big impact you drove/Leadership moment
+○ One leadership moment I’m proud of was migrating the CD portion of our deployment process from Jules to Spinnaker. Our old process had more manual steps and less visibility, so I took ownership of mapping the existing deployment flow, identifying what needed to change, and helping rebuild the pipeline in Spinnaker. I worked closely with other engineers to validate the new workflow, troubleshoot issues, and make sure releases were stable across environments. The impact was a more automated,
+repeatable, and visible deployment process, which reduced manual effort and made releases easier for the team to manage. What made it a leadership moment was that I drove the migration end-to-end and helped move the team toward a better engineering standard.
+● Difficult Feedback
+○ A junior engineer created a feature without keeping scalability in mind. Non-desmissive feedback, ask questions, and mention tradeoffs.
+Prepare these (non-negotiable):
+Tell me about yourself (your pitch)
+● Summary + What you are looking for (Aligned to company/role)
+● An engaging narrative
+● I’m a software engineer passionate about infrastructure automation, currently helping JPMorgan migrate to more secure cloud solutions, and I'm excited about opportunities to build scalable systems at Apex
+"I'm a backend and cloud engineer who specializes in building platform infrastructure that makes other engineers faster and more secure. I care a lot about the systems side of things — not just making them work, but making them scalable and easy to operate.
+Most of my recent work has been at the intersection of security and developer experience. At JPMorgan, I led a secrets management migration that brought onboarding time from multiple days down to under 15 minutes — and built an LLM-powered workflow into an access management platform used by thousands of internal users.
+Before that at John Deere, I built real-time telemetry pipelines processing machine data at scale using AWS and Akka.
+What I'm looking for now is a role where I can bring that backend and cloud depth to problems that are more product- and AI-facing — owning end-to-end solutions that have real business impact."
+Why should we hire you?
+I think you should hire me because I bring a strong combination of backend engineering, cloud infrastructure, and ownership. At JPMorgan, I worked on enterprise security platforms and helped build automation that reduced Vault onboarding from multiple days to under 15 minutes. I’ve also built Java and TypeScript platforms used by thousands of internal users, so I understand how to build systems that are reliable, scalable, and actually useful.
+Beyond the technical side, I’m strong at working cross-functionally, communicating tradeoffs, and taking ownership from problem definition to delivery. I’m also actively building with AI and LLM-based tools, so I can bring both solid engineering fundamentals and a modern AI-focused perspective to the team.
+How would you describe your work style?
+I’d describe my work style as ownership-driven, collaborative, and practical. I like to move quickly, but I also care about understanding the risk and business impact of what I’m building. At JPMorgan, that showed up during our CyberArk-to-HashiCorp Vault migration, where I worked across security, platform, and application teams to build
+Terraform automation that reduced onboarding from multiple days to under 15 minutes. My approach is to take ownership of the outcome, communicate clearly, and build systems that are reliable, scalable, and easy for other teams to use.
+What is your ideal job?
+My ideal job is one where I can solve complex technical problems, stay close to the users or business impact, and take ownership of meaningful work. I enjoy backend, cloud, and platform engineering because those systems help other teams move faster. At JPMorgan, I really enjoyed the Vault migration because it combined infrastructure, automation, security, and cross-team collaboration, and the work reduced onboarding from multiple days to under 15 minutes. I’m also excited by roles where I can apply AI practically to improve workflows, internal tools, or customer-facing products.
+Where would you like to be in your career three years from now?
+In three years, I want to be someone the team genuinely relies on — not just for execution, but for ownership, technical judgment, and helping move important projects forward.
+My focus would be on mastering the role, understanding the product, the customers, and how the team operates. I’d want to take on larger projects, mentor newer engineers, and become a bridge between technical execution and business impact.
+I’m not chasing a title as much as I’m chasing scope and impact. If I’m delivering value, I believe growth usually follows.
+I’d be curious — what does growth typically look like here for someone who comes in and performs well?
+What are you looking for in terms of career development?
+I’m looking to grow by increasing both my technical depth and my scope of ownership. In the near term, I want to keep building strong backend, cloud, and AI-driven systems. Longer term, I want to lead larger technical initiatives, mentor other engineers, and help connect engineering decisions to product and business outcomes. The work I enjoyed most at JPMorgan was exactly that — solving infrastructure problems that affected many teams and delivering automation that reduced Vault onboarding from multiple days to under 15 minutes.
+———————————————————————————————————————————————————————————————————————————————
+Tell me about a time when you had to work with someone who had a different approach or style than you. How did you handle that?
+At JPMorgan, during the CyberArk to HashiCorp Vault migration, I worked with security and platform teams (Change team) that had a different style from mine. I tend to move quickly and automate things, while they were more cautious because they were responsible for sensitive credentials, auditability, and compliance.
+Instead of treating that as resistance, I tried to understand their concerns around access control and operational risk. I adjusted my approach by adding stronger guardrails, clearer policy structures, and better documentation. Being clearer in what statements about the questions they wanted answered in each change request and building close relationship with a few team memebers
+As a result, we reduced Vault onboarding from multiple days to under 15 minutes while keeping the process secure and repeatable across dozens of teams. It taught me that different working styles can improve the final solution when you combine speed with risk awareness.
+——————————————————————————————————————————————————————————————————————————————
+Describe a Challenging project
+One of the most challenging projects I worked on was the CyberArk-to-HashiCorp Vault migration at JPMorgan. The challenge was the scale — we were supporting dozens of teams, tens of thousands of secrets, and deployments across 50+ Kubernetes clusters.
+During load testing, we hit issues like lease quota limits, authentication failures, and 429/503 spikes. I had to dig into Vault’s lease lifecycle, token TTLs, caching behavior, and cluster routing to understand where the system was breaking down under pressure.
+I helped tune configurations, improve caching strategies, and strengthen the onboarding automation with Terraform. That reduced onboarding from multiple days to under 15 minutes and made the platform more reliable for engineering teams.
+The project taught me how to debug distributed systems under real load and how to balance speed, reliability, and security in a high-stakes platform.
+When you were debugging, most challenging part? how did you narrow down what was causing the issue?
+———————————————————————————————————————————————————————————————————————————————
+Describe a Conflict with teammate? *********
+During the Vault migration, a teammate and I disagreed on how to handle scaling issues during load testing. We were seeing authentication failures and 429/503 spikes, and their suggestion was to increase limits immediately. The default was 300k, however based on my knowledge of HCV, I knew that increasing this limit was risky and not the right solution. Reason being that the lease are in memory they consume RAM, increaseing htis will exhaust memory quickly and lead to slowdowns.
+I showed this evidence to my teammate from the documentation so that he understood the issue.
+I understood the urgency, but I felt we needed to identify the root cause first so we didn’t hide a deeper production risk. I suggested we run controlled load tests and review metrics together — CPU, request failures, lease counts, TTLs, and lease churn.
+The data showed the issue was less about raw capacity and more about token lifecycle behavior and lease accumulation. We had to lower the authentication TTL so that the leases could expire more quickly and not just “hang”.
+The project taught me that conflict is much easier to resolve when you anchor the conversation in data instead of personal opinion.
+How did the teammate agree with you?
+———————————————————————————————————————————————————————————————————————————————
+Tell me about a Failure? - Have a different response
+One failure I learned from happened during a Terraform module upgrade across multiple repos for our Vault platform.
+The upgrade itself went smoothly at first, but when we promoted the changes into UAT, one of the Vault-related pages was not rendering correctly. After investigating, we traced it back to an issue in the Terraform plan that I had overlooked during validation. The plan output was large, and I focused mostly on the expected infrastructure changes, but I missed a detail that impacted the application configuration.
+I took ownership of it, worked with the team to identify the root cause, and helped get the environment back into a good state. But the bigger takeaway for me was that “terraform plan passed” is not the same thing as “the change is safe.” For larger infrastructure changes, you need a more structured validation process.
+After that, I started using a more disciplined deployment checklist for UAT and production changes, including reviewing key plan sections, validating environment-specific variables, checking expected vs. unexpected resource changes, and confirming application smoke tests after deployment. I also worked on a script to help parse large Terraform output files and surface risky changes or errors more quickly.
+The lesson I took from that failure was that as systems get larger, relying on manual review alone does not scale. A good engineer should not just fix the immediate issue, but improve the process so the same class of problem is less likely to happen again.
+———————————————————————————————————————————————————————————————————————————————
+● Tell me some Strengths? (reword and tailor to the job itself)
+I'd say my biggest strength is ownership — I'm comfortable picking up ambiguous or messy problems and driving them end to end. The clearest example is the CyberArk to HashiCorp Vault migration at JPMorgan. I helped define the automation workflows, authentication patterns, and policy structures, and we rolled it out across 50+ engineering teams. Nobody handed me a blueprint — a lot of it was figuring it out as we went.
+Closely related to that is a bias toward automation. Whenever I see repetitive operational work, my instinct is to turn it into something reusable. On that same project, I built Terraform automation and reusable modules that cut Vault onboarding time from several days down to under 15 minutes. That kind of leverage matters at scale.
+The third one I'd highlight is communication across teams. A lot of my work has been cross-functional — security, platform, backend, ML teams — and I've found that the bottleneck is rarely the technology. It's usually making sure everyone understands the tradeoffs clearly enough to make a decision and move forward. I've gotten pretty good at being the person who bridges that gap.
+———————————————————————————————————————————————————————————————————————————————
+Weaknesses? (Don’t tie it down to the job itself) ****
+An area I've been working on is delegation. Because I tend to be hands-on — whether that's writing pipeline code, building Terraform modules, or going deep on a system — my instinct is often just to do it myself, especially when I know exactly how it should be
+built. Early on, I noticed that could become a bottleneck, particularly when mentoring junior engineers. I've gotten better at intentionally handing off ownership of well-scoped pieces, even if I think I could do it faster myself. I've seen the payoff — engineers I've mentored have grown quickly, and it freed me up to focus on higher-leverage architecture and cross-team work
+Weakness #2:
+One area I’ve been actively improving is balancing depth with speed.
+I naturally like to go deep and understand how systems work, especially with infrastructure or backend systems. That is valuable, but earlier in my career, I realized it could slow me down if the situation only needed a practical first version or a quick decision.
+I’ve improved by timeboxing investigations, clarifying the urgency upfront, and asking whether the decision is reversible. If it is, I’m more comfortable moving quickly, shipping a pragmatic solution, and improving it later.
+That has helped me move faster while still maintaining quality.
+———————————————————————————————————————————————————————————————————————————————
+Big impact you drove/Leadership moment (PSP)
+One of the most impactful things I worked on was at JPMorgan on the PSP platform — a privileged access management system handling passwordless sessions and break-glass password retrieval for thousands of employees. Given the security-sensitive nature of the platform, reliable and auditable deployments weren't just an engineering preference — they were a compliance requirement.
+Our CD process at the time relied on Jules, which had too many manual steps and limited visibility into what was actually happening across environments. I took ownership of the migration to Spinnaker — mapping the existing deployment flow, designing the new pipeline, and working closely with the team to validate and troubleshoot each stage. I drove the migration end-to-end while keeping releases stable throughout the transition.
+The result was a fully automated, repeatable deployment process with clear visibility across environments. It reduced the manual overhead on every release cycle and gave the team confidence that deployments on a high-stakes, security-critical platform were consistent and traceable.
+———————————————————————————————————————————————————————————————————————————————
+Tell me about a time when you had to give someone difficult feedback. What was the outcome?
+One situation that stands out was when I was working on our access management platform. A junior engineer built a feature that worked functionally, but the implementation had scalability issues and would have struggled under higher production traffic.
+I knew they had put effort into it, so I didn’t want the feedback to feel dismissive. I set up a 1:1, acknowledged what they did well, and then asked questions like, “How would this behave with 10x traffic?”
+That helped them see the limitations themselves. From there, I suggested an alternative approach and explained the trade-offs around scalability and maintainability.
+The outcome was positive: they refactored the solution, it became production-ready, and they started asking for feedback earlier in the process. It built trust and improved the quality of future code reviews.
+———————————————————————————————————————————————————————————————————————————————
+Company Specifics
+Why are you looking to switch/leave JPMorgan?
+Structure:
+Acknowledge what you gained — never trash your current job
+Hit the ceiling moment — explain specifically what growth you're no longer finding there
+Pivot to what you're running toward — tie it directly to [company_name]
+Close with ambition — make them feel like hiring you is an investment, not just a hire
+Example:
+I've genuinely learned a lot in my current role - being able to be part of 2 major projects in the IAM workspace has taught me alot about how to be a great software engineer but more importantly, a better teammate. Learning the ins/outs of being a full-stack developer, improving my AWS/AI skills, and mentoring junior engineers has been a great experience. But I've reached a point where I feel like I've maxed out what I can learn and own in that environment. The scope isn't expanding, and I'm someone who does my best work when I'm being challenged and growing.
+I'm not looking to just leave — I'm looking to level up. I want to be in a place where the company is scaling fast enough that my role grows with it.
+That's a big part of why [company_name] is exciting to me. You're at a serious inflection point — [fact about the company] That's the kind of environment where someone hungry and capable gets real opportunity — not in 5 years, but now. I want to be somewhere I can grow into bigger problems, and [company_name] has those problems
+Why [company_name] ?
+Structure:
+● 1. The Hook — Lead with the mission, not the product Show you care about what they're trying to do in the world, not just the paycheck.
+● 2. Connect it to something personal Why does this specific mission resonate with you? A story or experience makes it memorable.
+● 3. Show you've done your homework Name something specific — a product, a milestone, a founder story, a recent move. This separates you from every other candidate who says "great company culture."
+● 4. Tie it to your career goals How does joining them make sense for where you're trying to go?
+● 5. Close with excitement, not desperation End on what you bring to the table, not just what you want from them.
+Example (Kashable):
+● "Honestly, what drew me to Kashable is the problem you're solving — and who you're solving it for. Financial stress is one of the most pervasive and invisible burdens on working Americans, and most fintech companies either ignore that segment or exploit it with payday loans and high-rate credit cards. Kashable is doing the opposite.
+● That resonates with me personally — [insert your own hook here, e.g., "I've seen family members struggle to access affordable credit" or "I've worked in financial services and always felt uneasy about how underserved employees were"].
+● What also stood out is the traction you've built. The fact that you've crossed $1 billion in loans disbursed, recently closed a $60M Series C led by Goldman Sachs, and are growing 40% year over year — all while staying profitable — tells me this isn't just a feel-good mission. It's a real, scalable business model. The employer-sponsored payroll repayment model is genuinely clever — it reduces default risk and passes that savings to the borrowers who need it most.
+● From a career perspective, I want to be at a company that's in a high-growth phase where the work I do actually moves the needle. Kashable is at that inflection point right now — expanding to 600+ employers and serving over 4 million employees. That's exactly where I want to build."
+●

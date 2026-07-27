@@ -14,13 +14,14 @@ async def search_jobs(
     current_user: dict = Depends(get_current_user),
 ):
     results = await jobs.search_jobs(q, location, remote)
+    if not results:
+        results = await jobs.search_public_jobs(q, remote)
     return results
 
 
 @router.get("/featured")
 async def featured_jobs(current_user: dict = Depends(get_current_user)):
-    results = await jobs.get_featured_jobs()
-    return results
+    return await jobs.get_featured_jobs()
 
 
 @router.get("/intel/{company}")

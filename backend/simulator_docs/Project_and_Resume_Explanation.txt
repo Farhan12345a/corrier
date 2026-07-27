@@ -1,0 +1,64 @@
+Resume/Projects Explanation
+Resume
+Hashicorp Vault:
+HCVaaS is a managed service that allows JPMC teams to order and manage the HashiCorp Vault cluster with minimal setup. Provides a foundation on which other teams can build services to seamlessly and securely access (retrieve/update/store) application secrets/credentials (certificates, passwords, tokens).
+The team uses the license from the wholesale provider (Hashicorp Vault) to set up the vaults and take care of maintence/upgrades
+Hashicorp Vault Deployment Structure:
+● The hashicorp vaults is intsalled on Red Hat Enterprise Linux VMs hosted on NA Datacenters
+● They are deployed in clusters. A cluster in HCV consists of a group of VMs running the vault software in one data center.
+● Clusters can be three types: Primary, DR, and Performance
+● The primary cluster serves both Read and Write requests. Performance clusters are read replicas. And the DR cluster is an active-standby that can serve both read and write once made active. The Primary cluster publishes the write logs to Performance and DR in an active-active fashion
+● Each customer cluster will use an HCVAAS Transit Engine Cluster (part of the HCvaaS core infrastructure) for storing unsealed keys of the cluster to aid automated unseal
+● Each cluster has a local load balancer which directs traffic to the nodes in the cluster
+● A global load balance redirects traffic across clusters
+All vault instances run on VSIs in NADC. Vault does not require a separate database. All the vault data is stored locally on each node, where it is replicated using the RAFT protocol to other nodes within the cluster
+Authentication: IDAnywhere is used for Authenticating Vault Instances. IDA role will be configured in vault, and customers will authenticate to IDA and exchange IDA token for a vault token to perform vault operations
+Monitoring: Done using Dynaatrace (AWS) and Datadog (On-Prem). The vault is scaled horizontally as customer needs increase (CUstomers will need to procure a new instance)
+Control Plane Operations:
+● DR/Performance Failover: Promotes a DR or Performance cluster to active Primary status, redirecting read/write traffic when the current Primary becomes unavailable or needs to be taken offline.
+● Rekey: Rotates the master encryption key used to protect the vault's unseal keys, typically performed as a security measure or during key compromise scenarios.
+● Snapshot Restore: Restores a vault cluster's data to a previous state from a saved snapshot, used for disaster recovery or rollback after data corruption.
+● Root Key Generation: Generates a time-limited, highly privileged root token for emergency administrative operations when normal authentication paths are unavailable.
+Docker/Kubernetes Explanation:
+Each control-plane microservice is packaged as a Docker image — so the service and all its dependencies are bundled into a container, making it consistent and portable across environments. Those containers are then deployed and orchestrated via Kubernetes, which handles things like scheduling, scaling, and keeping the services healthy.
+The reason the deployment spans 50+ Kubernetes clusters is because of how HCVaaS is structured — each customer's vault cluster is its own isolated deployment, and the control-plane services need to be co-located or closely coupled with the clusters they manage. So as the number of onboarded customer teams grows, so does the Kubernetes footprint
+========================================================================================================
+PSP:
+A web interface to the Enterprise Vault (EPV) [CyberArk Vaults] that allows users to create sessions towards the target host without needing to know the current password, and also allows users to retrieve the account Password (BreakGlass) by choosing an appropriate reason so that they can access the host directly outside of PSP.
+● These passwordless sessions must be used for all supported apps/use cases that require a privileged account to login
+● Password Retrieval Use Cases:
+○ Account is Non-Privileged
+○ Emergencies
+○ Passwordless solution is not available for the product
+PSP Use of AI/LLM Recommendation System:
+● We had an LLM-powered engine that would look at a user's profile — their role, team, what their peers had access to — and automatically recommend what access they should be granted or revoked. The RAG part meant it was grounding those recommendations in actual internal data rather than just the model's general knowledge. This cut down the time access reviewers spent manually evaluating each request
+● Specific Role: My role was on the platform side — I worked with the ML team to integrate the recommendation engine into the access request workflow, so users would see suggestions surfaced directly in the UI."
+========================================================================================================
+John Deere:
+High-level overview of the system: "The team's core responsibility was ingesting and processing real-time telemetry — things like engine metrics, GPS, fuel levels, hydraulic pressure — streaming in continuously from thousands of John Deere field machines globally. That raw data needed to be aggregated, routed, and processed at scale before it could be used for anything meaningful like diagnostics or maintenance alerts."
+The Akka part: "Akka is an actor-model framework for building highly concurrent, distributed systems in Scala/Java. In this context, it was used to build the data pipelines that handled the
+telemetry stream — each actor in the system could independently process a message (a telemetry reading from a machine), pass it along to the next stage, and do so concurrently across thousands of machines without blocking. It's well-suited for this kind of workload because it handles backpressure and fault tolerance natively, so if a downstream stage gets overwhelmed or a node fails, the pipeline degrades gracefully rather than crashing."
+If they ask what your specific role was as the lead: "As the technical lead I was driving the architecture decisions — choosing how to structure the Akka pipelines, how data flowed from Kinesis through processing and into S3, and how the anomaly detection layer integrated into that flow. I was also hands-on with the implementation, not just directing — writing the pipeline code, building the Terraform modules, and working with the team on the ML integration."
+The ML/anomaly detection part: "Once the telemetry data was landed in S3 as time-series data, I built an anomaly detection layer on top of it — essentially a model that learned normal operating patterns for a given machine or machine type, and would flag deviations that could indicate an impending failure. The ~40% MTTD improvement came from catching those signals earlier than the rule-based thresholds that existed before, and the predictive maintenance piece meant we could surface alerts hours before an actual failure occurred rather than reacting after the fact."
+========================================================================================================
+Projects
+Startup Valuation Estimator
+Built an end-to-end autonomous multi-agent framework in Python that analyzes startup profiles and estimates their fair market valuation using a combination of fine-tuned ML models and LLM-based reasoning. The system orchestrates six specialized AI agents — a Scanner, Specialist, Frontier, Ensemble, Messaging, and Planning agent — to pull startup data, estimate valuations via RAG (Retrieval-Augmented Generation) with ChromaDB, surface high-gap investment opportunities, and deliver real-time push notifications. Deployed the specialist valuation model on Modal and built an interactive Gradio UI for exploration.
+Why did you choose a multi-agent architecture over a single model approach?
+● A single Agent would’ve been hard to manage the several operations that are occuring (scarping the data, estimating valuations, sending out notifications). By using the multi-agent approach, I’m able to split the responsibilities across specialized agents and each agent can be optimized, debugged, and swapped independently.
+What is the role of ChromaDB in your system, and how does RAG improve valuation quality?
+● The ChromaDB serves as the vector store of previuously identified startups. When there is a new startup coming in, The Frontier agent is able to retreiive similar past profiles from this store and is then able to come up with an accurate estimation. It allows the LLM to use real comparable data, not just its input parameters
+How does the Planning Agent orchestrate the other agents?
+● The Planning Agent is enabled and functions by a tool calling loop, and it is able to decide which Agent to invoke next based on the state of the pipeline
+Why did you deploy the specialist model on Modal instead of running it locally?
+● I decided to use Modal, instead of locally because Modal provides the capability to deploy a GPU heavy infrastructure without able to manage the infrastructure. It is also able to scale easily
+What was the hardest part of building this project?
+● Getting the agents to coordinate reliably without cascading failures was the trickiest part. Early on, if the Specialist model on Modal timed out, the whole pipeline would break. Adding proper error handling, fallback logic, and stateful memory so the system could resume gracefully took the most iteration.
+Who is the intended user of this tool — investors, analysts, founders?
+● The primary target is early-stage investors and analysts who want to quickly triage a large volume of startup profiles and prioritize which ones to investigate further.
+What defines a "high-gap opportunity" in your system, and how did you decide on that threshold?
+● A high-gap opportunity is when the AI-estimated valuation exceeds the reported valuation by more than a configurable percentage threshold — defaulting to around 30%. The idea is that if the model consistently thinks a startup is worth significantly more than what's reported, it may be undervalued or early-stage with strong signals.
+How do you handle cases where the RAG lookup finds no similar profiles in ChromaDB?
+● If ChromaDB returns no close matches above a similarity threshold, the Frontier Agent falls back to a zero-shot prompt with general valuation heuristics.
+What metrics did you use to evaluate the accuracy of your valuation estimates?
+● The primary metric was Mean Absolute Percentage Error (MAPE) between the AI-estimated valuation and the reported valuation

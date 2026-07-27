@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from datetime import datetime
 from typing import Any, Optional
 from pydantic import BaseModel
@@ -19,6 +21,10 @@ class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
     user: dict
+
+
+class OAuthExchange(BaseModel):
+    access_token: str
 
 
 # Resume

@@ -11,6 +11,11 @@ class Settings(BaseSettings):
     JSEARCH_API_KEY: str = ""
     CARTESIA_API_KEY: str = ""
     EVENTBRITE_API_KEY: str = ""
+    MEETUP_API_KEY: str = ""
+    LUMA_API_KEY: str = ""
+    LINKEDIN_CLIENT_ID: str = ""
+    LINKEDIN_CLIENT_SECRET: str = ""
+    LINKEDIN_REDIRECT_URI: str = "http://localhost:8000/linkedin/callback"
     JWT_SECRET: str = "changeme"
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRE_DAYS: int = 30

@@ -29,6 +29,16 @@ export const getMe = async () => {
   return data
 }
 
+export const oauthExchange = async (accessToken: string) => {
+  const { data } = await api.post('/auth/oauth-exchange', { access_token: accessToken })
+  return data
+}
+
+export const analyzeTranscript = async (transcript: string) => {
+  const { data } = await api.post('/interview/analyze-transcript', { transcript })
+  return data
+}
+
 // Resume
 export const scanResume = async (file: File) => {
   const formData = new FormData()
@@ -42,6 +52,10 @@ export const scanResume = async (file: File) => {
 export const getResumeScans = async () => {
   const { data } = await api.get('/resume/scans')
   return data
+}
+
+export const deleteResumeScan = async (id: string) => {
+  await api.delete(`/resume/scans/${id}`)
 }
 
 // Interview
@@ -85,7 +99,7 @@ export const streamInterviewMessage = async (
       if (line.startsWith('data: ')) {
         const text = line.slice(6)
         if (text !== '[DONE]') {
-          onChunk(text)
+          try { onChunk(JSON.parse(text)) } catch { onChunk(text) }
         }
       }
     }
@@ -104,7 +118,7 @@ export const getFeaturedJobs = async () => {
 }
 
 export const getJobIntel = async (company: string) => {
-  const { data } = await api.get('/jobs/intel', { params: { company } })
+  const { data } = await api.get(`/jobs/intel/${encodeURIComponent(company)}`)
   return data
 }
 
@@ -181,9 +195,103 @@ export const updateGoals = async (goalsData: Record<string, unknown>) => {
   return data
 }
 
+export const streamSimulatorMessage = async (
+  message: string,
+  history: Array<{ role: 'user' | 'assistant'; content: string }>,
+  interviewType: string,
+  onChunk: (text: string) => void
+): Promise<void> => {
+  const token = useStore.getState().token
+  const response = await fetch('http://localhost:8000/interview/simulate', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify({ message, history, interview_type: interviewType }),
+  })
+  if (!response.ok) throw new Error(`HTTP ${response.status}`)
+  if (!response.body) throw new Error('No response body')
+
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+    const chunk = decoder.decode(value, { stream: true })
+    for (const line of chunk.split('\n')) {
+      if (line.startsWith('data: ')) {
+        const text = line.slice(6)
+        if (text !== '[DONE]') { try { onChunk(JSON.parse(text)) } catch { onChunk(text) } }
+      }
+    }
+  }
+}
+
+export const streamScreenshotMessage = async (
+  imageBase64: string,
+  mediaType: string,
+  history: Array<{ role: 'user' | 'assistant'; content: string }>,
+  onChunk: (text: string) => void
+): Promise<void> => {
+  const token = useStore.getState().token
+  const response = await fetch('http://localhost:8000/interview/screenshot', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify({ image_base64: imageBase64, media_type: mediaType, history }),
+  })
+  if (!response.ok) throw new Error(`HTTP ${response.status}`)
+  if (!response.body) throw new Error('No response body')
+
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+    const chunk = decoder.decode(value, { stream: true })
+    for (const line of chunk.split('\n')) {
+      if (line.startsWith('data: ')) {
+        const text = line.slice(6)
+        if (text !== '[DONE]') { try { onChunk(JSON.parse(text)) } catch { onChunk(text) } }
+      }
+    }
+  }
+}
+
 // LinkedIn
 export const analyzeLinkedIn = async (text: string) => {
   const { data } = await api.post('/linkedin/analyze', { text })
+  return data
+}
+
+export const getLinkedInAuthUrl = async (): Promise<{ url: string }> => {
+  const { data } = await api.get('/linkedin/connect')
+  return data
+}
+
+export const getLinkedInProfile = async (): Promise<{
+  connected: boolean
+  profile?: {
+    sub: string
+    name: string
+    given_name: string
+    family_name: string
+    picture: string
+    email: string
+    email_verified: boolean
+    locale: string
+  }
+  connected_at?: string
+}> => {
+  const { data } = await api.get('/linkedin/profile')
+  return data
+}
+
+export const disconnectLinkedIn = async () => {
+  const { data } = await api.delete('/linkedin/disconnect')
   return data
 }
 
@@ -196,6 +304,29 @@ export const getEvents = async (city: string) => {
 export const getOnlineEvents = async () => {
   const { data } = await api.get('/networking/online-events')
   return data
+}
+
+export const getNetworkingEvents = async (city: string) => {
+  const { data } = await api.get('/networking/events', { params: { city } })
+  return data as { events: NetworkingEvent[]; active_sources: string[]; location: string; geocoded: boolean }
+}
+
+export const getOnlineNetworkingEvents = async () => {
+  const { data } = await api.get('/networking/online-events')
+  return data as { events: NetworkingEvent[]; active_sources: string[] }
+}
+
+export interface NetworkingEvent {
+  id: string
+  name: string
+  description: string
+  location: string
+  url: string
+  date: string
+  source: string
+  online: boolean
+  attendees: number | null
+  free: boolean
 }
 
 // Recruiters

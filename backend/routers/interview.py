@@ -1,3 +1,6 @@
+from __future__ import annotations
+
+import json
 import uuid
 from datetime import datetime
 
@@ -25,6 +28,18 @@ class SessionCreate(BaseModel):
 class MessageRequest(BaseModel):
     session_id: str
     user_message: str
+
+
+class SimulateRequest(BaseModel):
+    message: str
+    history: list[dict] = []
+    interview_type: str = "behavioral"
+
+
+class ScreenshotRequest(BaseModel):
+    image_base64: str
+    media_type: str = "image/png"
+    history: list[dict] = []
 
 
 @router.post("/session", response_model=InterviewSession)
@@ -99,7 +114,7 @@ async def send_message(
         collected = []
         async for chunk in claude.generate_interview_response(messages, session_type):
             collected.append(chunk)
-            yield f"data: {chunk}\n\n"
+            yield f"data: {json.dumps(chunk)}\n\n"
         yield "data: [DONE]\n\n"
 
         # Persist updated messages
@@ -114,6 +129,54 @@ async def send_message(
             pass
 
     return StreamingResponse(event_stream(), media_type="text/event-stream")
+
+
+@router.post("/simulate")
+async def simulate_interview(
+    data: SimulateRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    messages = list(data.history) + [{"role": "user", "content": data.message}]
+
+    async def event_stream():
+        async for chunk in claude.generate_simulator_response(messages, data.interview_type):
+            yield f"data: {json.dumps(chunk)}\n\n"
+        yield "data: [DONE]\n\n"
+
+    return StreamingResponse(event_stream(), media_type="text/event-stream")
+
+
+@router.post("/screenshot")
+async def analyze_screenshot(
+    data: ScreenshotRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    async def event_stream():
+        async for chunk in claude.generate_screenshot_response(
+            data.image_base64, data.media_type, data.history
+        ):
+            yield f"data: {json.dumps(chunk)}\n\n"
+        yield "data: [DONE]\n\n"
+
+    return StreamingResponse(event_stream(), media_type="text/event-stream")
+
+
+class TranscriptRequest(BaseModel):
+    transcript: str
+
+
+@router.post("/analyze-transcript")
+async def analyze_transcript(
+    data: TranscriptRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    if len(data.transcript.strip()) < 50:
+        raise HTTPException(status_code=400, detail="Transcript too short to analyze.")
+    try:
+        result = await claude.analyze_interview_transcript(data.transcript)
+        return result
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 @router.get("/sessions")

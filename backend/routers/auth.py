@@ -1,12 +1,13 @@
 from datetime import datetime, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.responses import RedirectResponse
 from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError, jwt
 from supabase import create_client
 
 from config import settings
-from models.schemas import TokenResponse, UserLogin, UserRegister
+from models.schemas import OAuthExchange, TokenResponse, UserLogin, UserRegister
 
 router = APIRouter()
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
@@ -112,3 +113,46 @@ async def me(current_user: dict = Depends(get_current_user)):
         return profile.data or current_user
     except Exception:
         return current_user
+
+
+@router.get("/google")
+async def google_oauth():
+    callback = f"{settings.FRONTEND_URL}/auth/callback"
+    url = f"{settings.SUPABASE_URL}/auth/v1/authorize?provider=google&redirect_to={callback}"
+    return RedirectResponse(url)
+
+
+@router.get("/linkedin")
+async def linkedin_oauth():
+    callback = f"{settings.FRONTEND_URL}/auth/callback"
+    url = f"{settings.SUPABASE_URL}/auth/v1/authorize?provider=linkedin_oidc&redirect_to={callback}"
+    return RedirectResponse(url)
+
+
+@router.post("/oauth-exchange", response_model=TokenResponse)
+async def oauth_exchange(body: OAuthExchange):
+    sb = _supabase()
+    try:
+        result = sb.auth.get_user(body.access_token)
+        u = result.user
+        if not u:
+            raise HTTPException(status_code=401, detail="Invalid OAuth token")
+        full_name = u.user_metadata.get("full_name") or u.user_metadata.get("name", "")
+        try:
+            sb.table("profiles").upsert({
+                "id": u.id,
+                "email": u.email,
+                "full_name": full_name,
+            }).execute()
+        except Exception:
+            pass
+        token = _create_token(u.id, u.email)
+        return TokenResponse(
+            access_token=token,
+            token_type="bearer",
+            user={"id": u.id, "email": u.email, "full_name": full_name},
+        )
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=401, detail="OAuth token verification failed")

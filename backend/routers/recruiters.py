@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import uuid
 from datetime import datetime
 from typing import Dict, List
@@ -21,7 +23,7 @@ def _supabase():
     return create_client(settings.SUPABASE_URL, settings.SUPABASE_SERVICE_KEY)
 
 
-@router.get("", response_model=list[Recruiter])
+@router.get("", response_model=List[Recruiter])
 async def list_recruiters(current_user: dict = Depends(get_current_user)):
     try:
         sb = _supabase()
@@ -31,7 +33,7 @@ async def list_recruiters(current_user: dict = Depends(get_current_user)):
         return []
 
 
-@router.get("/{recruiter_id}/messages", response_model=list[RecruiterMessage])
+@router.get("/{recruiter_id}/messages", response_model=List[RecruiterMessage])
 async def get_messages(
     recruiter_id: str,
     current_user: dict = Depends(get_current_user),

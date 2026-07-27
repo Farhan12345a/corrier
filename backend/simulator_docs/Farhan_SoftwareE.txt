@@ -1,0 +1,56 @@
+Farhan Shahbaz
+New York, NY 10002 | (516) 637-4804 | shahbazfarhan25@gmail.com | github.com/Farhan12345a | linkedin.com/in/farhan-shahbaz-146520145
+
+Senior Software Engineer with 5 years of experience building large-scale distributed systems, API infrastructure, and AI-powered platforms across enterprise environments. Strong track record of building distributed, event-driven systems at scale, with a focus on platform quality, developer experience, and production reliability.
+
+
+EXPERIENCE
+
+JPMorgan Chase & Co — New York, NY
+Senior Software Engineer | September 2022 – Present
+- Designed and built a full-stack access management platform using Java Spring Boot and TypeScript, serving thousands of employees through scalable REST APIs. Owned the project end-to-end from system design to production.
+- Built and shipped a production agentic AI system using LLMs/RAG, designing the agent framework to accomplish complex recommendation tasks and reducing manual review time by 30%.
+- Architected and engineered the software systems powering the org-wide migration from CyberArk to HashiCorp Vault. Defined automation workflows, authentication methods, and policy frameworks to securely manage thousands of credentials across 50+ engineering teams.
+- Designed and owned HashiCorp Vault control-plane microservices in Python/Go, defining the service architecture, API design, and reliability across 40 Kubernetes clusters.
+- Built self-service developer tooling and reusable modules that cut onboarding time from days to under 15 minutes, enabling teams to independently integrate with the secrets platform.
+- Leveraged AI coding assistants and LLM-based tooling to accelerate development workflows, improving team efficiency by 60%.
+- Mentored 2–3 engineers on team-wide standardization, driving consistent coding patterns and reducing review cycle time across the team.
+
+John Deere — Remote
+Software Engineer | September 2021 – September 2022
+- Led implementation of distributed systems and real-time data pipelines to process high-throughput telemetry from thousands of John Deere field machines.
+- Designed message-routing pipelines and an ML-based anomaly-detection layer on S3 time-series data, reducing MTTD by ~40% and surfacing predictive-maintenance signals hours before failure.
+
+
+PROJECTS
+
+Startup Valuation Estimator | March 2026 – April 2026
+Tech Stack: Python, OpenAI API, LangChain, Chroma, AWS
+- Launched an AI-driven startup valuation platform using RAG to analyze company data, market signals, and comparable benchmarks. Achieved 35% improvement in valuation consistency over analyst baselines.
+- Implemented agent-based workflows with semantic search over structured and unstructured data, surfacing relevant results in the top 3 responses ~85% of the time vs. ~55% with baseline search.
+
+AskFarhan: AI Career Assistant | May 2026
+Tech Stack: Python, OpenAI API, RAG, SQLite, Gradio, Hugging Face Spaces
+- Built a RAG-powered conversational agent that answers recruiter and hiring manager questions about my background, projects, and skills. Deployed live on Hugging Face Spaces.
+- Implemented semantic search over curated knowledge files, a SQLite FAQ layer, and optional Pushover notifications for real-time recruiter follow-up capture.
+
+
+SKILLS
+
+Programming Languages: Java (Spring Boot), React, Python, Go, TypeScript, Shell, Next.js
+Cloud & Infrastructure: AWS, Terraform, Kubernetes, Docker, Ansible, Spinnaker, Linux
+Data & Systems: Kafka, Cassandra, MongoDB, MySQL, PostgreSQL, Redis
+Security & Platforms: HashiCorp Vault, CyberArk, BeyondTrust
+Observability & Tools: Dynatrace, Jenkins
+AI / LLMs: OpenAI API, OpenAI Agents SDK, Agents, Prompt Engineering, RAG, LangChain, LangGraph, CrewAI, AutoGen, MCP, PyTorch, QLoRA, Claude Code, Cursor
+
+
+EDUCATION
+
+West Virginia University — Graduated: May 2021
+Bachelor of Science in Computer Science | GPA: 3.5/4.0
+
+
+CERTIFICATIONS
+
+AWS Solutions Architect Associate | HashiCorp Vault Associate | HashiCorp Terraform Associate

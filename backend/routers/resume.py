@@ -98,3 +98,12 @@ async def list_scans(current_user: dict = Depends(get_current_user)):
         return response.data or []
     except Exception:
         return []
+
+
+@router.delete("/scans/{scan_id}", status_code=204)
+async def delete_scan(scan_id: str, current_user: dict = Depends(get_current_user)):
+    try:
+        sb = _supabase()
+        sb.table("resume_scans").delete().eq("id", scan_id).eq("user_id", current_user["id"]).execute()
+    except Exception:
+        pass
